@@ -1,852 +1,600 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ASEAN Lottery Hub - สุ่มเลขนำโชคเพื่อความบันเทิง</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-main: #FAFAFC;
-            --bg-card: #FFFFFF;
-            --text-primary: #1E293B;
-            --text-secondary: #64748B;
-            --gold: #D4AF37;
-            --gold-light: #F3E5AB;
-            --gold-dark: #B5952F;
-            --border-color: #E2E8F0;
-            --shadow-soft: 0 10px 30px -5px rgba(15, 23, 42, 0.06);
-            --shadow-ball: 0 8px 20px rgba(212, 175, 55, 0.25), inset -4px -4px 10px rgba(0, 0, 0, 0.08), inset 4px 4px 10px rgba(255, 255, 255, 0.9);
-            
-            /* Theme Colors per Country */
-            --theme-th: linear-gradient(90deg, #A51931 0%, #F4F5F8 33%, #2D2A4A 50%, #F4F5F8 67%, #A51931 100%);
-            --theme-la: linear-gradient(90deg, #CE1126 0%, #002868 50%, #CE1126 100%);
-            --theme-vn: linear-gradient(90deg, #DA251D 0%, #FFCD00 50%, #DA251D 100%);
-            --theme-ms: linear-gradient(90deg, #010066 0%, #CC0001 50%, #FFCC00 100%);
-            --active-accent: #1E293B;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASEAN Lottery Hub — Random Number & Insights</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --card: #ffffff;
+      --ink: #1e1d1a;
+      --muted: #6e6a61;
+      --gold: #c69c3a;
+      --gold-soft: #f4ebd2;
+      --border: #e7e1d3;
+      --shadow: 0 12px 30px rgba(30, 29, 26, 0.06);
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Prompt', sans-serif;
-        }
+    * { box-sizing: border-box; }
 
-        body {
-            background-color: var(--bg-main);
-            background-image: radial-gradient(circle at 50% 0%, #FFFFFF 0%, #F4F6F9 100%);
-            color: var(--text-primary);
-            min-height: 100vh;
-            padding: 20px 16px 40px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #fffdf8 0%, var(--bg) 65%);
+      color: var(--ink);
+      min-height: 100vh;
+    }
 
-        .container {
-            width: 100%;
-            max-width: 680px;
-            margin: 0 auto;
-        }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
 
-        /* Header */
-        header {
-            text-align: center;
-            margin-bottom: 24px;
-            padding-top: 8px;
-        }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
 
-        .logo-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: #FFFFFF;
-            padding: 6px 16px;
-            border-radius: 999px;
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.1);
-            font-size: 0.8rem;
-            font-weight: 500;
-            color: var(--gold-dark);
-            margin-bottom: 12px;
-        }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #8b6714;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      border: 1px solid #e4cf97;
+    }
 
-        h1 {
-            font-size: 1.85rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            letter-spacing: -0.02em;
-            margin-bottom: 6px;
-        }
+    h1 {
+      margin: 12px 0 6px;
+      font-size: clamp(26px, 5vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
 
-        h1 span {
-            color: var(--gold-dark);
-        }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
 
-        .subtitle {
-            font-size: 0.92rem;
-            color: var(--text-secondary);
-            font-weight: 300;
-        }
+    .country-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
 
-        /* Tabs */
-        .tabs {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            margin-bottom: 20px;
-            background: #FFFFFF;
-            padding: 6px;
-            border-radius: 16px;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
-        }
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--ink);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
 
-        .tab-btn {
-            border: none;
-            background: transparent;
-            padding: 10px 6px;
-            border-radius: 12px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: var(--text-secondary);
-            transition: all 0.25s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-        }
+    .tab-btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
 
-        .tab-btn .flag {
-            font-size: 1.25rem;
-        }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #fffdf7 0%, var(--gold-soft) 100%);
+      border-color: var(--gold);
+      box-shadow: 0 8px 20px rgba(198, 156, 58, 0.18);
+      font-weight: 700;
+    }
 
-        .tab-btn:hover {
-            background: #F8FAFC;
-            color: var(--text-primary);
-        }
+    .flag { font-size: 20px; }
+    .tab-name { font-size: 13px; }
 
-        .tab-btn.active {
-            background: #1E293B;
-            color: #FFFFFF;
-            box-shadow: 0 4px 12px rgba(30, 41, 59, 0.18);
-        }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
 
-        /* Main Card */
-        .card {
-            background: var(--bg-card);
-            border-radius: 24px;
-            box-shadow: var(--shadow-soft);
-            border: 1px solid rgba(226, 232, 240, 0.8);
-            overflow: hidden;
-            margin-bottom: 20px;
-            position: relative;
-        }
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
 
-        .country-stripe {
-            height: 6px;
-            width: 100%;
-            background: var(--theme-th);
-            transition: background 0.4s ease;
-        }
+    .mode-title h2 {
+      margin: 0;
+      font-size: 20px;
+    }
 
-        .card-body {
-            padding: 28px 24px;
-        }
+    .mode-title p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
 
-        .lottery-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
+    select, button.action {
+      border-radius: 12px;
+      font-size: 14px;
+      cursor: pointer;
+    }
 
-        .lottery-title {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: var(--text-primary);
-        }
+    select {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      min-width: 220px;
+    }
 
-        .lottery-desc {
-            font-size: 0.82rem;
-            color: var(--text-secondary);
-        }
+    .stage {
+      min-height: 150px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      padding: 24px 12px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fcfbf7 0%, #f5f1e6 100%);
+      border: 1px dashed #dccb9d;
+      margin-bottom: 18px;
+    }
 
-        /* Mode Selector */
-        .mode-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 28px;
-        }
+    .ball {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 20px;
+      color: #2b2109;
+      background: radial-gradient(circle at 30% 25%, #ffffff 0%, #f4dc95 45%, #c69c3a 100%);
+      box-shadow:
+        inset -5px -6px 12px rgba(110, 77, 10, 0.25),
+        0 10px 18px rgba(198, 156, 58, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      user-select: none;
+    }
 
-        .mode-pill {
-            border: 1px solid var(--border-color);
-            background: #F8FAFC;
-            color: var(--text-secondary);
-            padding: 7px 14px;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
+    .ball.special {
+      background: radial-gradient(circle at 30% 25%, #fff5f5 0%, #f6b8b8 48%, #b93838 100%);
+      color: #fff;
+      box-shadow:
+        inset -5px -6px 12px rgba(90, 15, 15, 0.32),
+        0 10px 18px rgba(185, 56, 56, 0.25);
+    }
 
-        .mode-pill:hover {
-            border-color: var(--gold);
-            color: var(--text-primary);
-        }
+    .ball.spin {
+      animation: bounceBall 0.45s ease-in-out infinite alternate;
+    }
 
-        .mode-pill.active {
-            background: rgba(212, 175, 55, 0.12);
-            border-color: var(--gold);
-            color: var(--gold-dark);
-            font-weight: 600;
-        }
+    @keyframes bounceBall {
+      from { transform: translateY(0) scale(0.96) rotate(-6deg); }
+      to   { transform: translateY(-14px) scale(1.04) rotate(6deg); }
+    }
 
-        /* Balls Display Stage */
-        .stage {
-            background: linear-gradient(180deg, #FAFAFC 0%, #FFFFFF 100%);
-            border: 1px dashed rgba(212, 175, 55, 0.4);
-            border-radius: 20px;
-            padding: 32px 16px;
-            min-height: 140px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
 
-        .ball {
-            width: 58px;
-            height: 58px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #FDFBF7 55%, #F1E5C2 100%);
-            border: 2px solid rgba(212, 175, 55, 0.6);
-            box-shadow: var(--shadow-ball);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            user-select: none;
-            transition: transform 0.2s ease;
-        }
+    .btn-primary {
+      background: linear-gradient(135deg, #d6ad49 0%, #b38724 100%);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(179, 135, 36, 0.3);
+    }
 
-        .ball.small-text {
-            font-size: 1.35rem;
-            width: 54px;
-            height: 54px;
-        }
+    .btn-secondary {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      font-weight: 600;
+    }
 
-        .ball.pop {
-            animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
 
-        .ball.rolling {
-            animation: shake 0.15s infinite alternate;
-            color: var(--gold-dark);
-        }
+    .insight-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
 
-        @keyframes popIn {
-            0% { transform: scale(0.75) translateY(8px); opacity: 0.7; }
-            60% { transform: scale(1.1) translateY(-4px); opacity: 1; }
-            100% { transform: scale(1) translateY(0); opacity: 1; }
-        }
+    .color-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px var(--border);
+      flex-shrink: 0;
+    }
 
-        @keyframes shake {
-            0% { transform: translateY(-2px) rotate(-3deg); }
-            100% { transform: translateY(2px) rotate(3deg); }
-        }
+    .history-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
 
-        /* Action Buttons */
-        .actions {
-            display: flex;
-            gap: 12px;
-        }
+    .history-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #faf8f3;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
 
-        .btn-primary {
-            flex: 1;
-            background: linear-gradient(135deg, #1E293B 0%, #334155 100%);
-            color: #FFFFFF;
-            border: none;
-            padding: 15px 24px;
-            border-radius: 14px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 8px 20px rgba(30, 41, 59, 0.2);
-            transition: all 0.25s ease;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 24px rgba(30, 41, 59, 0.25);
-        }
-
-        .btn-primary:active {
-            transform: translateY(0);
-        }
-
-        .btn-primary:disabled {
-            opacity: 0.7;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .btn-secondary {
-            background: #FFFFFF;
-            color: var(--text-primary);
-            border: 1px solid var(--border-color);
-            padding: 15px 18px;
-            border-radius: 14px;
-            font-size: 0.92rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--gold);
-            background: #FFFDF7;
-        }
-
-        /* Analysis / Fun Tips */
-        .insights-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .insight-box {
-            background: #F8FAFC;
-            padding: 12px;
-            border-radius: 14px;
-            text-align: center;
-            border: 1px solid rgba(226, 232, 240, 0.6);
-        }
-
-        .insight-label {
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            margin-bottom: 4px;
-        }
-
-        .insight-value {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        .lucky-color-dot {
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            margin-right: 4px;
-            vertical-align: middle;
-        }
-
-        /* History Section */
-        .history-card {
-            background: #FFFFFF;
-            border-radius: 20px;
-            padding: 20px 24px;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
-            margin-bottom: 20px;
-        }
-
-        .history-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-        }
-
-        .history-title {
-            font-size: 1rem;
-            font-weight: 600;
-        }
-
-        .btn-clear {
-            background: none;
-            border: none;
-            color: #EF4444;
-            font-size: 0.82rem;
-            cursor: pointer;
-            font-weight: 500;
-        }
-
-        .btn-clear:hover {
-            text-decoration: underline;
-        }
-
-        .history-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            max-height: 220px;
-            overflow-y: auto;
-        }
-
-        .history-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 14px;
-            background: #FAFAFC;
-            border-radius: 12px;
-            font-size: 0.88rem;
-            border: 1px solid #F1F5F9;
-        }
-
-        .history-meta {
-            color: var(--text-secondary);
-            font-size: 0.8rem;
-        }
-
-        .history-num {
-            font-weight: 700;
-            letter-spacing: 2px;
-            color: var(--text-primary);
-            background: #FFFFFF;
-            padding: 3px 10px;
-            border-radius: 8px;
-            border: 1px solid rgba(212, 175, 55, 0.35);
-        }
-
-        .empty-state {
-            text-align: center;
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            padding: 16px 0;
-        }
-
-        /* Disclaimer Footer */
-        footer {
-            text-align: center;
-            font-size: 0.78rem;
-            color: var(--text-secondary);
-            line-height: 1.6;
-            padding: 0 12px;
-        }
-
-        .toast {
-            position: fixed;
-            bottom: 24px;
-            left: 50%;
-            transform: translateX(-50%) translateY(20px);
-            background: #1E293B;
-            color: #FFFFFF;
-            padding: 10px 20px;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            opacity: 0;
-            pointer-events: none;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-            z-index: 100;
-        }
-
-        .toast.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        @media (max-width: 520px) {
-            .tabs { gap: 4px; }
-            .tab-btn { font-size: 0.75rem; padding: 8px 4px; }
-            .ball { width: 48px; height: 48px; font-size: 1.35rem; }
-            .insights-grid { grid-template-columns: 1fr; gap: 8px; }
-            .actions { flex-direction: column; }
-            .btn-secondary { justify-content: center; }
-        }
-    </style>
+    .muted { color: var(--muted); font-size: 13px; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e1d1a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .toast.show { opacity: 1; }
+  </style>
 </head>
 <body>
-
-<div class="container">
+  <div class="container">
     <header>
-        <div class="logo-badge">✨ ASEAN Lottery Hub</div>
-        <h1>สุ่มเลขนำโชค <span>รอบอาเซียน</span></h1>
-        <p class="subtitle">แนวทางและตัวช่วยสุ่มตัวเลขสลากกินแบ่ง เพื่อความบันเทิงและผ่อนคลาย</p>
+      <span class="badge">ENTERTAINMENT & SIMULATION</span>
+      <h1>ASEAN Lottery Hub</h1>
+      <p class="subtitle">ระบบสุ่มเลขจำลอง 8 รูปแบบอาเซียน พร้อมสีมงคลและประวัติการสุ่ม</p>
     </header>
 
-    <!-- Country Tabs -->
-    <div class="tabs" id="countryTabs">
-        <button class="tab-btn active" data-country="th">
-            <span class="flag">🇹🇭</span>
-            <span>หวยไทย</span>
-        </button>
-        <button class="tab-btn" data-country="la">
-            <span class="flag">🇱🇦</span>
-            <span>หวยลาว</span>
-        </button>
-        <button class="tab-btn" data-country="vn">
-            <span class="flag">🇻🇳</span>
-            <span>เวียดนาม</span>
-        </button>
-        <button class="tab-btn" data-country="ms">
-            <span class="flag">🇲🇾🇸🇬</span>
-            <span>มาเลย์/SG</span>
-        </button>
-    </div>
+    <nav class="country-tabs" id="countryTabs"></nav>
 
-    <!-- Main Generator Card -->
-    <main class="card">
-        <div class="country-stripe" id="countryStripe"></div>
-        <div class="card-body">
-            <div class="lottery-header">
-                <div>
-                    <div class="lottery-title" id="lotteryTitle">สลากกินแบ่งรัฐบาล (ไทย)</div>
-                    <div class="lottery-desc" id="lotteryDesc">ออกรางวัลทุกวันที่ 1 และ 16 ของเดือน</div>
-                </div>
-            </div>
-
-            <!-- Mode Selector Pills -->
-            <div class="mode-pills" id="modePills"></div>
-
-            <!-- Balls Stage -->
-            <div class="stage" id="ballsStage"></div>
-
-            <!-- Action Buttons -->
-            <div class="actions">
-                <button class="btn-primary" id="spinBtn">
-                    <span>🎲</span> สุ่มเลขนำโชค
-                </button>
-                <button class="btn-secondary" id="copyBtn">
-                    <span>📋</span> คัดลอก
-                </button>
-            </div>
-
-            <!-- Fun Insights -->
-            <div class="insights-grid">
-                <div class="insight-box">
-                    <div class="insight-label">ผลรวมตัวเลข (Sum)</div>
-                    <div class="insight-value" id="insightSum">-</div>
-                </div>
-                <div class="insight-box">
-                    <div class="insight-label">สมดุล คู่ : คี่</div>
-                    <div class="insight-value" id="insightParity">-</div>
-                </div>
-                <div class="insight-box">
-                    <div class="insight-label">สีมงคลเสริมดวง</div>
-                    <div class="insight-value" id="insightColor">-</div>
-                </div>
-            </div>
+    <section class="card">
+      <div class="mode-bar">
+        <div class="mode-title">
+          <h2 id="countryTitle">-</h2>
+          <p id="countryDesc">-</p>
         </div>
-    </main>
+        <select id="formatSelect" aria-label="เลือกรูปแบบหวย"></select>
+      </div>
 
-    <!-- History Card -->
-    <section class="history-card">
-        <div class="history-header">
-            <div class="history-title">🕒 ประวัติการสุ่มล่าสุด (สูงสุด 10 รอบ)</div>
-            <button class="btn-clear" id="clearHistoryBtn">ล้างประวัติ</button>
-        </div>
-        <ul class="history-list" id="historyList">
-            <li class="empty-state">ยังไม่มีประวัติการสุ่ม กดปุ่ม "สุ่มเลขนำโชค" เพื่อเริ่มต้นครับ</li>
-        </ul>
+      <div class="stage" id="ballStage"></div>
+
+      <div class="controls">
+        <button class="action btn-primary" id="drawBtn">สุ่มตัวเลข (3D Ball)</button>
+        <button class="action btn-secondary" id="copyBtn">คัดลอกผลลัพธ์</button>
+        <button class="action btn-secondary" id="clearHistoryBtn">ล้างประวัติ</button>
+      </div>
     </section>
 
-    <footer>
-        ⚠️ เว็บแอปพลิเคชันนี้จัดทำขึ้นเพื่อ<strong>ความบันเทิงเท่านั้น</strong><br>
-        ตัวเลขทั้งหมดเกิดจากการสุ่มด้วยอัลกอริทึม ไม่สามารถรับประกันผลรางวัลได้ โปรดใช้วิจารณญาณและไม่สนับสนุนการพนันที่ผิดกฎหมาย
-    </footer>
-</div>
+    <div class="grid-2">
+      <section class="card">
+        <strong>Lucky Color & Format Notes</strong>
+        <div class="insight-box">
+          <span class="color-dot" id="colorDot"></span>
+          <div>
+            <div id="luckyColorText" style="font-weight:700;">-</div>
+            <div class="muted" id="formatRuleText">-</div>
+          </div>
+        </div>
+      </section>
 
-<div class="toast" id="toast">คัดลอกตัวเลขแล้ว!</div>
+      <section class="card">
+        <strong>Recent Draws</strong>
+        <ul class="history-list" id="historyList"></ul>
+      </section>
+    </div>
+  </div>
 
-<script>
-    const LOTTERY_DATA = {
-        th: {
-            name: 'สลากกินแบ่งรัฐบาล (ไทย)',
-            desc: 'ออกรางวัลทุกวันที่ 1 และ 16 ของเดือน',
-            stripe: 'var(--theme-th)',
-            modes: [
-                { id: 'th_2', label: 'เลขท้าย 2 ตัว', count: 2, min: 0, max: 9, unique: false },
-                { id: 'th_3', label: 'เลขหน้า/ท้าย 3 ตัว', count: 3, min: 0, max: 9, unique: false },
-                { id: 'th_6', label: 'รางวัลที่ 1 (6 หลัก)', count: 6, min: 0, max: 9, unique: false }
-            ]
-        },
-        la: {
-            name: 'หวยลาวพัฒนา (สปป.ลาว)',
-            desc: 'ออกรางวัลประจำสัปดาห์ จันทร์ / พุธ / ศุกร์',
-            stripe: 'var(--theme-la)',
-            modes: [
-                { id: 'la_4', label: 'เลข 4 หลัก', count: 4, min: 0, max: 9, unique: false },
-                { id: 'la_3', label: '3 ตัวบน', count: 3, min: 0, max: 9, unique: false },
-                { id: 'la_2', label: '2 ตัวล่าง', count: 2, min: 0, max: 9, unique: false }
-            ]
-        },
-        vn: {
-            name: 'หวยเวียดนาม (ฮานอย)',
-            desc: 'แนวทางสุ่มเลขยอดนิยม ออกรางวัลทุกวัน',
-            stripe: 'var(--theme-vn)',
-            modes: [
-                { id: 'vn_4', label: 'เลข 4 หลัก', count: 4, min: 0, max: 9, unique: false },
-                { id: 'vn_3', label: '3 ตัวบน', count: 3, min: 0, max: 9, unique: false },
-                { id: 'vn_2', label: '2 ตัวล่าง', count: 2, min: 0, max: 9, unique: false }
-            ]
-        },
-        ms: {
-            name: 'หวยมาเลเซีย & สิงคโปร์',
-            desc: 'รูปแบบ 4D ยอดนิยม และ Toto 6/49',
-            stripe: 'var(--theme-ms)',
-            modes: [
-                { id: 'ms_4d', label: 'Magnum/4D (4 หลัก)', count: 4, min: 0, max: 9, unique: false },
-                { id: 'sg_toto', label: 'Singapore Toto (6/49)', count: 6, min: 1, max: 49, unique: true }
-            ]
-        }
+  <div class="toast" id="toast">คัดลอกแล้ว</div>
+
+  <script>
+    const COUNTRIES = {
+      th: {
+        name: "ไทย",
+        flag: "🇹🇭",
+        desc: "สลากกินแบ่งรัฐบาล (GLO) — จำลองเลข 6 หลัก, 3 ตัว และ 2 ตัว",
+        color: "#d4af37",
+        colorName: "ทองอร่าม (Gold)",
+        formats: [
+          { id: "glo6", label: "6 หลัก (รางวัลที่ 1)", type: "digits", count: 6, rule: "สุ่มตัวเลข 0–9 จำนวน 6 หลัก" },
+          { id: "th3", label: "เลขหน้า/ท้าย 3 ตัว", type: "digits", count: 3, rule: "สุ่มตัวเลข 0–9 จำนวน 3 หลัก" },
+          { id: "th2", label: "เลขท้าย 2 ตัว", type: "digits", count: 2, rule: "สุ่มตัวเลข 0–9 จำนวน 2 หลัก" }
+        ]
+      },
+      la: {
+        name: "ลาว",
+        flag: "🇱🇦",
+        desc: "หวยพัฒนา (Lao Lottery) — จำลองเลข 4 ตัว และ 6 ตัว",
+        color: "#1e5aa8",
+        colorName: "น้ำเงินรอยัล (Royal Blue)",
+        formats: [
+          { id: "la6", label: "เลข 6 ตัว", type: "digits", count: 6, rule: "สุ่มตัวเลข 0–9 จำนวน 6 หลัก" },
+          { id: "la4", label: "เลข 4 ตัว", type: "digits", count: 4, rule: "สุ่มตัวเลข 0–9 จำนวน 4 หลัก" }
+        ]
+      },
+      vn: {
+        name: "เวียดนาม",
+        flag: "🇻🇳",
+        desc: "Vietlott — จำลอง Power 6/55 และ Mega 6/45",
+        color: "#c82333",
+        colorName: "แดงชาด (Crimson)",
+        formats: [
+          { id: "vn655", label: "Power 6/55", type: "pool", pool: 55, pick: 6, rule: "เลือก 6 หมายเลขไม่ซ้ำจาก 1–55" },
+          { id: "vn645", label: "Mega 6/45", type: "pool", pool: 45, pick: 6, rule: "เลือก 6 หมายเลขไม่ซ้ำจาก 1–45" }
+        ]
+      },
+      my: {
+        name: "มาเลเซีย",
+        flag: "🇲🇾",
+        desc: "Magnum / Damacai / Sports Toto — จำลอง 4D",
+        color: "#eab308",
+        colorName: "เหลืองอำพัน (Amber)",
+        formats: [
+          { id: "my4d", label: "4D (0000–9999)", type: "digits", count: 4, rule: "สุ่มตัวเลข 0–9 จำนวน 4 หลัก" }
+        ]
+      },
+      sg: {
+        name: "สิงคโปร์",
+        flag: "🇸🇬",
+        desc: "Singapore Pools — จำลอง 4D และ TOTO (6/49 + Additional)",
+        color: "#e11d48",
+        colorName: "แดงสิงคโปร์ (Coral Red)",
+        formats: [
+          { id: "sg4d", label: "4D (0000–9999)", type: "digits", count: 4, rule: "สุ่มตัวเลข 0–9 จำนวน 4 หลัก" },
+          { id: "sgToto", label: "TOTO 6/49 + Additional", type: "poolSpecial", pool: 49, pick: 6, rule: "เลือก 6 เลขจาก 1–49 และลูกบอลพิเศษ (Additional) 1 ลูก" }
+        ]
+      },
+      kh: {
+        name: "กัมพูชา",
+        flag: "🇰🇭",
+        desc: "Khmer Lottery / Grand Dragon Lotto — จำลอง 4D และ 6D",
+        color: "#1d4ed8",
+        colorName: "น้ำเงินไพลิน (Sapphire)",
+        formats: [
+          { id: "kh4d", label: "Grand Dragon 4D", type: "digits", count: 4, rule: "สุ่มตัวเลข 0–9 จำนวน 4 หลัก" },
+          { id: "kh6d", label: "Khmer Lotto 6D", type: "digits", count: 6, rule: "สุ่มตัวเลข 0–9 จำนวน 6 หลัก" }
+        ]
+      },
+      ph: {
+        name: "ฟิลิปปินส์",
+        flag: "🇵🇭",
+        desc: "PCSO Lotto — จำลอง Ultra Lotto 6/58, Grand 6/55 และ 3D (Swertres)",
+        color: "#0284c7",
+        colorName: "ฟ้าแปซิฟิก (Sky Blue)",
+        formats: [
+          { id: "ph658", label: "Ultra Lotto 6/58", type: "pool", pool: 58, pick: 6, rule: "เลือก 6 หมายเลขไม่ซ้ำจาก 1–58" },
+          { id: "ph655", label: "Grand Lotto 6/55", type: "pool", pool: 55, pick: 6, rule: "เลือก 6 หมายเลขไม่ซ้ำจาก 1–55" },
+          { id: "ph3d", label: "Swertres 3D", type: "digits", count: 3, rule: "สุ่มตัวเลข 0–9 จำนวน 3 หลัก" }
+        ]
+      },
+      mm: {
+        name: "เมียนมา",
+        flag: "🇲🇲",
+        desc: "Aung Bar Lay (အောင်ဘာလေ) — จำลองชุดอักษร + เลข 6 หลัก",
+        color: "#15803d",
+        colorName: "เขียวมรกต (Emerald)",
+        formats: [
+          { id: "mm6d", label: "อักษรพม่า (จำลอง) + 6 หลัก", type: "mmCode", count: 6, rule: "สุ่มรหัสชุดอักษร 2 ตัว + เลข 6 หลัก (เพื่อความบันเทิง)" }
+        ]
+      }
     };
 
-    const LUCKY_COLORS = [
-        { name: 'ทองอร่าม', hex: '#D4AF37' },
-        { name: 'น้ำเงินไพลิน', hex: '#2563EB' },
-        { name: 'เขียวมรกต', hex: '#10B981' },
-        { name: 'แดงทับทิม', hex: '#E11D48' },
-        { name: 'ม่วงอเมทิสต์', hex: '#8B5CF6' },
-        { name: 'ส้มอำพัน', hex: '#F59E0B' }
-    ];
+    const MM_PREFIXES = ["က", "ခ", "ဂ", "ဃ", "င", "စ", "ဆ", "ဇ", "ည", "တ", "ထ", "ဒ", "န", "ပ", "ဖ", "ဗ", "မ", "ယ", "ရ", "လ", "ဝ", "သ", "ဟ", "အ"];
 
-    let currentCountry = 'th';
-    let currentMode = LOTTERY_DATA.th.modes[0];
-    let currentNumbers = [];
-    let history = [];
-    let isSpinning = false;
+    let currentCountry = "th";
+    let currentResult = [];
+    let history = JSON.parse(localStorage.getItem("asean_lottery_history") || "[]");
 
-    // DOM Elements
-    const countryStripe = document.getElementById('countryStripe');
-    const lotteryTitle = document.getElementById('lotteryTitle');
-    const lotteryDesc = document.getElementById('lotteryDesc');
-    const modePills = document.getElementById('modePills');
-    const ballsStage = document.getElementById('ballsStage');
-    const spinBtn = document.getElementById('spinBtn');
-    const copyBtn = document.getElementById('copyBtn');
-    const insightSum = document.getElementById('insightSum');
-    const insightParity = document.getElementById('insightParity');
-    const insightColor = document.getElementById('insightColor');
-    const historyList = document.getElementById('historyList');
-    const clearHistoryBtn = document.getElementById('clearHistoryBtn');
-    const toast = document.getElementById('toast');
+    const tabsEl = document.getElementById("countryTabs");
+    const formatSelect = document.getElementById("formatSelect");
+    const stageEl = document.getElementById("ballStage");
+    const titleEl = document.getElementById("countryTitle");
+    const descEl = document.getElementById("countryDesc");
+    const dotEl = document.getElementById("colorDot");
+    const colorTextEl = document.getElementById("luckyColorText");
+    const ruleTextEl = document.getElementById("formatRuleText");
+    const historyEl = document.getElementById("historyList");
+    const toastEl = document.getElementById("toast");
 
-    // Initialize
-    function init() {
-        renderCountry();
-        renderHistory();
+    function renderTabs() {
+      tabsEl.innerHTML = "";
+      Object.entries(COUNTRIES).forEach(([key, data]) => {
+        const btn = document.createElement("button");
+        btn.className = `tab-btn ${key === currentCountry ? "active" : ""}`;
+        btn.innerHTML = `<span class="flag">${data.flag}</span><span class="tab-name">${data.name}</span>`;
+        btn.onclick = () => {
+          currentCountry = key;
+          renderTabs();
+          syncCountryUI();
+          generateNumbers(false);
+        };
+        tabsEl.appendChild(btn);
+      });
     }
 
-    // Tab switching
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            if (isSpinning) return;
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            currentCountry = btn.dataset.country;
-            currentMode = LOTTERY_DATA[currentCountry].modes[0];
-            renderCountry();
-        });
-    });
+    function syncCountryUI() {
+      const data = COUNTRIES[currentCountry];
+      titleEl.textContent = `${data.flag} ${data.name}`;
+      descEl.textContent = data.desc;
+      dotEl.style.background = data.color;
+      colorTextEl.textContent = data.colorName;
 
-    function renderCountry() {
-        const data = LOTTERY_DATA[currentCountry];
-        countryStripe.style.background = data.stripe;
-        lotteryTitle.textContent = data.name;
-        lotteryDesc.textContent = data.desc;
+      formatSelect.innerHTML = data.formats
+        .map(f => `<option value="${f.id}">${f.label}</option>`)
+        .join("");
 
-        modePills.innerHTML = '';
-        data.modes.forEach(mode => {
-            const pill = document.createElement('button');
-            pill.className = `mode-pill ${mode.id === currentMode.id ? 'active' : ''}`;
-            pill.textContent = mode.label;
-            pill.addEventListener('click', () => {
-                if (isSpinning) return;
-                currentMode = mode;
-                renderCountry();
-            });
-            modePills.appendChild(pill);
-        });
-
-        renderPlaceholderBalls();
-        resetInsights();
+      updateRuleText();
     }
 
-    function renderPlaceholderBalls() {
-        ballsStage.innerHTML = '';
-        currentNumbers = [];
-        for (let i = 0; i < currentMode.count; i++) {
-            const ball = document.createElement('div');
-            ball.className = `ball ${currentMode.unique ? 'small-text' : ''}`;
-            ball.textContent = '?';
-            ballsStage.appendChild(ball);
+    function updateRuleText() {
+      const fmt = getCurrentFormat();
+      ruleTextEl.textContent = fmt.rule;
+    }
+
+    function getCurrentFormat() {
+      const data = COUNTRIES[currentCountry];
+      return data.formats.find(f => f.id === formatSelect.value) || data.formats[0];
+    }
+
+    function pickUnique(pool, pick) {
+      const arr = Array.from({ length: pool }, (_, i) => i + 1);
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr.slice(0, pick).sort((a, b) => a - b);
+    }
+
+    function computeResult(fmt) {
+      if (fmt.type === "digits") {
+        return Array.from({ length: fmt.count }, () => ({
+          label: String(Math.floor(Math.random() * 10)),
+          special: false
+        }));
+      }
+      if (fmt.type === "pool") {
+        return pickUnique(fmt.pool, fmt.pick).map(n => ({
+          label: String(n).padStart(2, "0"),
+          special: false
+        }));
+      }
+      if (fmt.type === "poolSpecial") {
+        const nums = pickUnique(fmt.pool, fmt.pick);
+        const remaining = Array.from({ length: fmt.pool }, (_, i) => i + 1).filter(n => !nums.includes(n));
+        const extra = remaining[Math.floor(Math.random() * remaining.length)];
+        return [
+          ...nums.map(n => ({ label: String(n).padStart(2, "0"), special: false })),
+          { label: `+${String(extra).padStart(2, "0")}`, special: true }
+        ];
+      }
+      if (fmt.type === "mmCode") {
+        const p1 = MM_PREFIXES[Math.floor(Math.random() * MM_PREFIXES.length)];
+        const p2 = MM_PREFIXES[Math.floor(Math.random() * MM_PREFIXES.length)];
+        const digits = Array.from({ length: fmt.count }, () => ({
+          label: String(Math.floor(Math.random() * 10)),
+          special: false
+        }));
+        return [{ label: `${p1}${p2}`, special: true }, ...digits];
+      }
+      return [];
+    }
+
+    function renderBalls(items, spinning = false) {
+      stageEl.innerHTML = items
+        .map(it => `<div class="ball ${it.special ? "special" : ""} ${spinning ? "spin" : ""}">${it.label}</div>`)
+        .join("");
+    }
+
+    function generateNumbers(saveToHistory = true) {
+      const fmt = getCurrentFormat();
+      updateRuleText();
+
+      renderBalls(computeResult(fmt), true);
+      setTimeout(() => {
+        currentResult = computeResult(fmt);
+        renderBalls(currentResult, false);
+
+        if (saveToHistory) {
+          const country = COUNTRIES[currentCountry];
+          const text = currentResult.map(x => x.label).join(" ");
+          history.unshift({
+            country: `${country.flag} ${country.name} · ${fmt.label}`,
+            text,
+            time: new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" })
+          });
+          history = history.slice(0, 25);
+          localStorage.setItem("asean_lottery_history", JSON.stringify(history));
+          renderHistory();
         }
-    }
-
-    function resetInsights() {
-        insightSum.textContent = '-';
-        insightParity.textContent = '-';
-        insightColor.textContent = '-';
-    }
-
-    function generateNumbers(mode) {
-        const nums = [];
-        if (mode.unique) {
-            const pool = [];
-            for (let i = mode.min; i <= mode.max; i++) pool.push(i);
-            for (let i = 0; i < mode.count; i++) {
-                const idx = Math.floor(Math.random() * pool.length);
-                nums.push(pool.splice(idx, 1)[0]);
-            }
-            nums.sort((a, b) => a - b);
-        } else {
-            for (let i = 0; i < mode.count; i++) {
-                nums.push(Math.floor(Math.random() * (mode.max - mode.min + 1)) + mode.min);
-            }
-        }
-        return nums;
-    }
-
-    function formatNum(num, isUnique) {
-        return isUnique ? num.toString().padStart(2, '0') : num.toString();
-    }
-
-    spinBtn.addEventListener('click', () => {
-        if (isSpinning) return;
-        isSpinning = true;
-        spinBtn.disabled = true;
-
-        const balls = Array.from(ballsStage.querySelectorAll('.ball'));
-        balls.forEach(b => {
-            b.classList.remove('pop');
-            b.classList.add('rolling');
-        });
-
-        const finalNums = generateNumbers(currentMode);
-        const startTime = Date.now();
-        const duration = 900;
-
-        const interval = setInterval(() => {
-            balls.forEach(b => {
-                const rand = Math.floor(Math.random() * (currentMode.max - currentMode.min + 1)) + currentMode.min;
-                b.textContent = formatNum(rand, currentMode.unique);
-            });
-
-            if (Date.now() - startTime >= duration) {
-                clearInterval(interval);
-                currentNumbers = finalNums;
-
-                balls.forEach((b, idx) => {
-                    b.classList.remove('rolling');
-                    b.textContent = formatNum(finalNums[idx], currentMode.unique);
-                    setTimeout(() => b.classList.add('pop'), idx * 70);
-                });
-
-                updateInsights(finalNums);
-                addToHistory(finalNums);
-
-                setTimeout(() => {
-                    isSpinning = false;
-                    spinBtn.disabled = false;
-                }, finalNums.length * 70 + 150);
-            }
-        }, 60);
-    });
-
-    function updateInsights(nums) {
-        const sum = nums.reduce((a, b) => a + b, 0);
-        const even = nums.filter(n => n % 2 === 0).length;
-        const odd = nums.length - even;
-        const color = LUCKY_COLORS[Math.floor(Math.random() * LUCKY_COLORS.length)];
-
-        insightSum.textContent = sum;
-        insightParity.textContent = `คู่ ${even} : คี่ ${odd}`;
-        insightColor.innerHTML = `<span class="lucky-color-dot" style="background:${color.hex}"></span>${color.name}`;
-    }
-
-    function addToHistory(nums) {
-        const formatted = currentMode.unique
-            ? nums.map(n => n.toString().padStart(2, '0')).join(' - ')
-            : nums.join('');
-
-        const now = new Date();
-        const timeStr = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-
-        history.unshift({
-            country: LOTTERY_DATA[currentCountry].name.split(' ')[0],
-            mode: currentMode.label,
-            numbers: formatted,
-            time: timeStr
-        });
-
-        if (history.length > 10) history.pop();
-        renderHistory();
+      }, 420);
     }
 
     function renderHistory() {
-        if (history.length === 0) {
-            historyList.innerHTML = '<li class="empty-state">ยังไม่มีประวัติการสุ่ม กดปุ่ม "สุ่มเลขนำโชค" เพื่อเริ่มต้นครับ</li>';
-            return;
-        }
-
-        historyList.innerHTML = history.map(item => `
-            <li class="history-item">
-                <div>
-                    <strong>${item.mode}</strong>
-                    <div class="history-meta">${item.country} • ${item.time}</div>
-                </div>
-                <div class="history-num">${item.numbers}</div>
-            </li>
-        `).join('');
+      if (!history.length) {
+        historyEl.innerHTML = `<li class="muted">ยังไม่มีประวัติการสุ่ม</li>`;
+        return;
+      }
+      historyEl.innerHTML = history
+        .map(h => `
+          <li class="history-item">
+            <div><strong>${h.country}</strong><br><span>${h.text}</span></div>
+            <span class="muted">${h.time}</span>
+          </li>
+        `)
+        .join("");
     }
-
-    clearHistoryBtn.addEventListener('click', () => {
-        history = [];
-        renderHistory();
-    });
-
-    copyBtn.addEventListener('click', () => {
-        if (currentNumbers.length === 0) {
-            showToast('กรุณากดสุ่มตัวเลขก่อนคัดลอกครับ');
-            return;
-        }
-        const text = currentMode.unique
-            ? currentNumbers.map(n => n.toString().padStart(2, '0')).join(' - ')
-            : currentNumbers.join('');
-
-        navigator.clipboard.writeText(text).then(() => {
-            showToast(`คัดลอกเลข ${text} เรียบร้อยแล้ว!`);
-        }).catch(() => {
-            showToast('ไม่สามารถคัดลอกได้ กรุณาคัดลอกด้วยตนเอง');
-        });
-    });
 
     function showToast(msg) {
-        toast.textContent = msg;
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2200);
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 1800);
     }
 
-    init();
-</script>
+    document.getElementById("drawBtn").onclick = () => generateNumbers(true);
+    formatSelect.onchange = () => generateNumbers(false);
+
+    document.getElementById("copyBtn").onclick = async () => {
+      if (!currentResult.length) return;
+      const country = COUNTRIES[currentCountry];
+      const fmt = getCurrentFormat();
+      const payload = `${country.flag} ${country.name} (${fmt.label}): ${currentResult.map(x => x.label).join(" ")}`;
+      try {
+        await navigator.clipboard.writeText(payload);
+        showToast("คัดลอกผลลัพธ์แล้ว");
+      } catch {
+        showToast("ไม่สามารถคัดลอกอัตโนมัติได้");
+      }
+    };
+
+    document.getElementById("clearHistoryBtn").onclick = () => {
+      history = [];
+      localStorage.removeItem("asean_lottery_history");
+      renderHistory();
+      showToast("ล้างประวัติแล้ว");
+    };
+
+    renderTabs();
+    syncCountryUI();
+    renderHistory();
+    generateNumbers(false);
+  </script>
 </body>
 </html>
